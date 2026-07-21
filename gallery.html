@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery | Defiant Daisies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f1e7d1, #e8d7b8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 40px;
+    }
+
+    /* === PAGE TITLE === */
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #000, #333);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeDown 1.5s ease forwards;
+    }
+
+    p.subtitle {
+      color: #444;
+      font-size: 16px;
+      margin-bottom: 50px;
+      animation: fadeDown 1.8s ease forwards;
+    }
+
+    /* === GALLERY GRID === */
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      width: 100%;
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    /* === CARD IMAGE === */
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    /* === CARD CONTENT === */
+    .card-content {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* === HOVER EFFECT === */
+    .card:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+      filter: brightness(85%);
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === RESPONSIVE === */
+    @media screen and (max-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+      .gallery-container {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE TITLE -->
+  <h1>Defiant Daisies Gallery</h1>
+  <p class="subtitle">A collection of edgy, unusual, and world-changing visuals.</p>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-container">
+    <div class="card">
+      <img src="https://i.imgur.com/NvAUMQ7.jpg" alt="Gallery Image 1">
+      <div class="card-content">
+        <h3>Golden Hour</h3>
+        <p>Capturing surreal lights and soft tones.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/hILxO8N.jpg" alt="Gallery Image 2">
+      <div class="card-content">
+        <h3>Urban Vibes</h3>
+        <p>Edgy, raw, and authentic street moments.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/jVxM7Rl.jpg" alt="Gallery Image 3">
+      <div class="card-content">
+        <h3>Retro Bloom</h3>
+        <p>A cinematic touch with vintage tones.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/T09Dd0j.jpg" alt="Gallery Image 4">
+      <div class="card-content">
+        <h3>Dark Aesthetic</h3>
+        <p>Contrasts and mood-driven storytelling.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/uAbIuFg.jpg" alt="Gallery Image 5">
+      <div class="card-content">
+        <h3>Nature Bliss</h3>
+        <p>The magic of soft sunlight and wild hues.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/2E5tKOz.jpg" alt="Gallery Image 6">
+      <div class="card-content">
+        <h3>Minimal Essence</h3>
+        <p>Pure, clean, and refined simplicity.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
