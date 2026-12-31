@@ -70,7 +70,7 @@ errors []
 
 دسکتاپ:
 
-![Dashboard](screenshot/descktop.png)
+![Dashboard](screenshot/desktop.png)
 موبایل:
 
 <img src="screenshot/mobile.png" alt="نمای موبایل" width="300">
