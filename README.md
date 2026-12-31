@@ -1,4 +1,4 @@
-<img src="screenshot/desktop.png" width="500">
+
 
 
 # Darya-application-tracker
