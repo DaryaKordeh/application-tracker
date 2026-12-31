@@ -1,0 +1,27 @@
+import pathlib
+from playwright.sync_api import sync_playwright
+root = pathlib.Path(__file__).resolve().parent.parent
+url = (root/'index.html').as_uri()
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width':1100,'height':800})
+    errors=[]; pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.route('https://**', lambda r: r.abort())
+    pg.goto(url)
+    n=lambda: pg.locator('.ticket').count()
+    def check(name, ok): print(name, 'PASS' if ok else 'FAIL')
+    pg.fill('#university','Test U'); pg.fill('#deadline','2027-03-01'); pg.click('#save'); check('add', n()==1)
+    pg.reload(); check('persist', n()==1)
+    pg.click('text=ویرایش'); pg.fill('#university','Edited U'); pg.click('#save'); check('edit', pg.locator('h3').inner_text()=='Edited U' and n()==1)
+    pg.click('#filters >> text=ارسال‌شده'); check('filter', n()==0)
+    pg.click('#filters >> text=همه')
+    pg.once('dialog', lambda d: d.accept()); pg.click('button.danger'); check('delete', n()==0)
+    pg.reload(); check('delete persists', n()==0)
+    pg.click('#sample'); check('sample', n()==3)
+    pg.screenshot(path=str(root/'screenshots/desktop.png'), full_page=True)
+    pg.set_viewport_size({'width':375,'height':740})
+    check('no horizontal scroll at 375px', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+    pg.screenshot(path=str(root/'screenshots/mobile.png'), full_page=True)
+    pg.evaluate("localStorage.setItem('darya-applications','{bad')"); pg.reload(); check('corrupt data', n()==0 and pg.locator('#warning').is_visible())
+    print('errors', errors)
+    b.close()
