@@ -74,7 +74,7 @@ errors []
 
 موبایل:
 
-<img src="screenshots/mobile.png" alt="نمای موبایل" width="300">
+<img src="screenshot/mobile.png" alt="نمای موبایل" width="300">
 
 ### دمو
 
